@@ -1,48 +1,52 @@
-## Postman-коллекция для проверки API
+# Postman Collection for API Testing
 
-Файл `QRKot_2.postman_collection.json` содержит postman-коллекцию - набор подготовленных запросов для проверки работы API.
+The `QRKot_2.postman_collection.json` file contains a Postman collection — a set of prepared requests for testing the API.
 
-## Подготовка проекта к запуску коллекции:
-1. Проверьте, что виртуальное окружение развёрнуто и активировано, зависимости проекта установлены.
-2. Создайте пустую базу данных:
-    - Удалите существующий файл базы данных (если он есть) или переместите/переименуйте его, если есть необходимость сохранить текущую базу;
-    - Примените миграции: `alembic upgrade head`;
-    - Создайте суперпользователя: выполните скрипт `python setup_for_postman.py`, размещённый в корне проекта.
-3. Запустите веб-сервер разработки.
+## Preparing the Project to Run the Collection
 
-Скрипт для создания суперпользователя использует функцию `create_user` из модуля `app/core/init_db.py`. Если в вашем коде нет этой функции - создайте суперпользователя с такими учётными данными:  
-email: `root@admin.ru`  
-password: `root`  
-  
-*После подготовки проекта создайте копию файла базы данных: она может пригодиться для повторного запуска коллекции.*
+1. Ensure that the virtual environment is set up and activated, and the project dependencies are installed.
+2. Create an empty database:
+    - Delete the existing database file (if any) or move/rename it if you need to keep the current database;
+    - Apply migrations: `alembic upgrade head`;
+    - Create a superuser: run the `python setup_for_postman.py` script located in the project root.
+3. Start the development web server.
 
-## Загрузка коллекции в Postman:
+The superuser creation script uses the `create_user` function from the `app/core/init_db.py` module. If your code does not have this function, create a superuser with the following credentials:
+email: `root@admin.ru`
+password: `root`
 
-1. Запустите Postman.
-2. В левом верхнем углу нажмите `File` -> `Import`.
-3. Во всплывающем окне будет предложено перетащить в него файл с коллекцией либо выбрать файл через окно файлового менеджера.
-Загрузите файл `QRKot_2.postman_collection.json` в Postman.
+*After preparing the project, make a copy of the database file: it may come in handy for re-running the collection.*
 
-## Запуск коллекции:
+## Importing the Collection into Postman
 
-1. После выполнения предыдущих шагов в левой части окна Postman во вкладке `Collections` появилась импортированная коллекция.
-Наведите на неё курсор, нажмите на три точки напротив названия коллекции и в выпадающем списке выберите `Run collection`. В центре экрана появится список запросов коллекции,
-а в правой части экрана - меню для настройки параметров запуска.
-2. В правом меню включите функцию `Persist responses for a session` - это даст возможность посмотреть ответы API после запуска коллекции.
-3. Нажмите кнопку `Run <название коллекции>`.
-4. В центре экрана отобразится результат запуска коллекции и тестов. Провалившиеся тесты можно отфильтровать, перейдя во вкладку `Failed`.
-Нажмите на тест, чтобы увидеть детали выполненного запроса и полученного ответа.
+1. Launch Postman.
+2. In the top-left corner, click `File` -> `Import`.
+3. In the pop-up window, you will be prompted to drag and drop the collection file or select it using your file manager.
+Upload the `QRKot_2.postman_collection.json` file into Postman.
 
-## Повторный запуск коллекции:
-1. Замените текущий файл с базой данных на ранее созданную копию либо настройте базу данных заново по инструкции, указанной в разделе [Подготовка проекта к запуску коллекции](#подготовка-проекта-к-запуску-коллекции).
-2. Запустите веб-сервер разработки.
+## Running the Collection
 
-## Примечание
-Запросы в коллекции расчитаны на их последовательное выполнение в порядке, установленном в коллекции. При ручном непоследовательном выполнении запросов корректность работы тестов не гарантирована.
+1. After completing the previous steps, the imported collection will appear in the `Collections` tab on the left side of the Postman window.
+Hover over it, click the three dots next to the collection name, and select `Run collection` from the dropdown menu. The list of collection requests will appear in the center of the screen,
+and the run configuration menu will appear on the right side.
+2. In the right-hand menu, enable `Persist responses for a session` — this will allow you to inspect the API responses after the collection finishes running.
+3. Click the `Run <collection name>` button.
+4. The results of the collection run and tests will be displayed in the center of the screen. You can filter out failed tests by switching to the `Failed` tab.
+Click on a test to view the details of the executed request and the received response.
 
-## Ограничения от разработчиков Postman
-В бесплатной версии программы Postman есть техническое ограничение: коллекцию можно беспрепятственно запускать 25 раз в месяц.  
-После исчерпания этого лимита Postman не превратится в тыкву: он по-прежнему будет запускать коллекции, но запуск иногда будет блокироваться на 30 секунд (иногда дважды подряд), и в это время в интерфейсе программы будет появляться предложение приобрести платную версию.  
-Вы можете купить платную версию, а можете просто продолжить пользоваться бесплатной версией, время от времени прерываясь на просмотр рекламы.
+## Re-running the Collection
 
-Для отправки отдельных запросов никаких ограничений нет.
+1. Replace the current database file with the previously created backup copy, or set up the database from scratch following the instructions in the [Preparing the Project to Run the Collection](#preparing-the-project-to-run-the-collection) section.
+2. Start the development web server.
+
+## Note
+
+The requests in the collection are designed to be executed sequentially in the order defined in the collection. If requests are run manually out of order, proper test execution is not guaranteed.
+
+## Postman Developer Limitations
+
+The free version of Postman has a technical limitation: you can run collections unrestrictedly 25 times per month.  
+Once this limit is exhausted, Postman won't turn into a pumpkin: it will still run collections, though execution may occasionally be paused for 30 seconds (sometimes twice in a row), during which a prompt to purchase the paid version will appear in the interface.  
+You can purchase a paid plan, or simply continue using the free version while occasionally pausing to view ads.
+
+There are no restrictions on sending individual requests.
