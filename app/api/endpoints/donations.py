@@ -1,8 +1,9 @@
 """API endpoints for managing Donations."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from app.api.dependencies import SessionDep
+from app.api.dependencies import CurrentUser, SessionDep
+from app.core.user import current_superuser
 from app.crud import charity_project_crud, donation_crud
 from app.models.donation import Donation
 from app.schemas import DonationCreate, DonationDB, DonationFullInfoDB
@@ -17,12 +18,31 @@ router = APIRouter()
     response_model_exclude_none=True,
     summary='Get All Donations',
     description='Показать список всех пожертвований.',
+    dependencies=[Depends(current_superuser)],
 )
 async def get_all_donations(
     session: SessionDep,
 ) -> list[Donation]:
     """Return a list of all existing donations."""
     return await donation_crud.get_multi(session=session)
+
+
+@router.get(
+    '/my',
+    response_model=list[DonationDB],
+    response_model_exclude_none=True,
+    summary='Get User Donations',
+    description=(
+        'Показать список пожертвований пользователя, выполняющего запрос .'
+        '\n\nТолько для зарегистрированных пользователей.'
+    ),
+)
+async def get_my_donations(
+    session: SessionDep,
+    user: CurrentUser,
+) -> list[Donation]:
+    """Return a list of user all existing donations."""
+    return await donation_crud.get_multi_by_user(session=session, user=user)
 
 
 @router.post(
