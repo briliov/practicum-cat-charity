@@ -1,6 +1,6 @@
 """API endpoints for managing charity project."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.api.dependencies import SessionDep
 from app.api.validators import (
@@ -10,6 +10,7 @@ from app.api.validators import (
     check_charity_project_is_closed,
     check_charity_project_name_duplicate,
 )
+from app.core.user import current_superuser
 from app.crud import charity_project_crud, donation_crud
 from app.models import CharityProject
 from app.schemas import (
@@ -42,6 +43,7 @@ async def get_all_charity_projects(
     response_model_exclude_none=True,
     summary='Create Charity Project',
     description='Создать целевой проект.',
+    dependencies=[Depends(current_superuser)],
 )
 async def create_new_charity_project(
     charity_project: CharityProjectCreate,
@@ -79,6 +81,7 @@ async def create_new_charity_project(
         'Закрытый проект нельзя редактировать; нельзя установить требуемую '
         'сумму меньше уже вложенной.'
     ),
+    dependencies=[Depends(current_superuser)],
 )
 async def partially_update_charity_project(
     project_id: int,
@@ -132,6 +135,7 @@ async def partially_update_charity_project(
         'Удалить целевой проект.\n\n'
         'Нельзя удалить проект, в который уже были инвестированы средства.'
     ),
+    dependencies=[Depends(current_superuser)],
 )
 async def remove_charity_project(
     project_id: int,
