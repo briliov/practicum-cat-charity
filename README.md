@@ -84,8 +84,8 @@ uvicorn app.main:app --reload
 
 Once running, the API and interactive documentation are available at:
 
-* **Swagger UI:** `http://127.0.0.1:8000/swagger`
-* **ReDoc:** `http://127.0.0.1:8000/docs`
+* **Swagger UI:** `http://127.0.0.1:8000/docs`
+* **ReDoc:** `http://127.0.0.1:8000/redoc`
 
 ## Testing & Code Quality
 
