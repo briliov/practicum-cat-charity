@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends
 
 from app.api.dependencies import CurrentUser, SessionDep
-from app.core.user import current_superuser, current_user
+from app.core.user import current_superuser
 from app.crud import charity_project_crud, donation_crud
 from app.models.donation import Donation
 from app.schemas import DonationCreate, DonationDB, DonationFullInfoDB
@@ -36,7 +36,6 @@ async def get_all_donations(
         'Показать список пожертвований пользователя, выполняющего запрос .'
         '\n\nТолько для зарегистрированных пользователей.'
     ),
-    dependencies=[Depends(current_user)],
 )
 async def get_my_donations(
     session: SessionDep,
@@ -52,7 +51,6 @@ async def get_my_donations(
     response_model_exclude_none=True,
     summary='Create Donation',
     description='Создать пожертвование.',
-    dependencies=[Depends(current_user)],
 )
 async def create_new_donation(
     donation: DonationCreate,
