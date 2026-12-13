@@ -32,4 +32,4 @@ class DonationDB(DonationBase):
 class DonationFullInfoDB(DonationBase, InvestmentDBMixin):
     """Schema for serializing full Donation data from the database."""
 
-    user_id: int
+    user_id: int | None = None

@@ -1,6 +1,6 @@
 """Application configuration module."""
 
-from pydantic import EmailStr
+from pydantic import EmailStr, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     app_title: str = 'Благотворительный фонд'
     app_description: str = 'Сервис для поддержки'
     database_url: str = 'sqlite+aiosqlite:///./fastapi.db'
-    secret: str = 'SECRET'
+    secret: str = Field(..., min_length=1)
     first_superuser_email: EmailStr | None = None
     first_superuser_password: str | None = None
 
@@ -18,4 +18,4 @@ class Settings(BaseSettings):
 
 
 # Global settings instance used across the application
-settings = Settings()
+settings = Settings()  # type: ignore[call-arg]
