@@ -57,10 +57,13 @@ async def get_my_donations(
 async def create_new_donation(
     donation: DonationCreate,
     session: SessionDep,
+    user: CurrentUser,
 ) -> Donation:
     """Create a new donation."""
+    donation_data = donation.model_dump()
+    donation_data['user_id'] = user.id
     new_donation = await donation_crud.create(
-        obj_in_data=donation.model_dump(),
+        obj_in_data=donation_data,
         session=session,
     )
     open_projects = await charity_project_crud.get_not_fully_invested_items(
