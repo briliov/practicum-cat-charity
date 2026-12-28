@@ -1,6 +1,9 @@
 # QRKot — Charity Foundation API
 
-## About
+<!-- TECH_STACK:START layout="inline" -->
+<!-- TECH_STACK:END -->
+
+## About 
 
 QRKot is an asynchronous REST API service for a cat charity foundation. The platform manages targeted fundraising projects, user accounts with JWT-based role permissions, and incoming donations with an automated **FIFO (First-In, First-Out)** investment distribution engine.
 
@@ -18,15 +21,7 @@ Whenever a new charity project is created or a new donation arrives, unallocated
 
 * **Egor Briliov** | Backend Developer
 * **Telegram** | [@briliov](https://t.me/briliov)
-* **GitHub:** [nexordon](https://github.com/briliov)
-
-## Tech Stack & Architecture
-
-* **Backend:** Python 3.12, FastAPI, FastAPI Users (`fastapi-users[sqlalchemy]`), JWT Bearer auth, Uvicorn (ASGI).
-* **ORM & Migrations:** SQLAlchemy (AsyncIO), Alembic.
-* **Validation & Settings:** Pydantic v2, Pydantic Settings.
-* **Database:** SQLite (`aiosqlite` async driver).
-* **Code Quality & Testing:** Pytest (`pytest-asyncio`), Postman collection, Flake8, and Ruff adhering strictly to PEP 8 standards.
+* **GitHub:** [nexordon](https://github.com/briliov
 
 ---
 
